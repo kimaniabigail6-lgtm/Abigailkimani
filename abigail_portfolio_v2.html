@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Abigail Kimani — Digital Marketer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Outfit:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --white:#FFFFFF;--offwhite:#FAFAFA;
+  --navy:#1A2530;--navy-mid:#243244;--navy-light:#2E3F52;
+  --blush:#F5A69B;--blush-light:#F8C4BE;--blush-dark:#E88F83;
+  --text:#1A2530;--text-muted:#6B7A8D;
+  --border:#E8ECF0;--border-dark:#CBD5E0;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--offwhite);color:var(--text);overflow-x:hidden;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.4rem 5rem;background:rgba(255,255,255,0.97);border-bottom:1px solid var(--border);backdrop-filter:blur(10px);}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:600;color:var(--navy);}
+.nav-links{display:flex;gap:2.5rem;align-items:center;}
+.nav-links a{font-size:0.8rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;transition:color 0.2s;}
+.nav-links a:hover{color:var(--blush-dark);}
+.nav-cta{background:var(--navy);color:var(--white);font-size:0.78rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;padding:0.65rem 1.4rem;text-decoration:none;transition:background 0.2s;}
+.nav-cta:hover{background:var(--navy-light);}
+.hero{min-height:100vh;background:var(--navy);display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:8rem 5rem 5rem;position:relative;overflow:hidden;gap:4rem;}
+.hero-bg-circle{position:absolute;right:-10rem;top:50%;transform:translateY(-50%);width:55vw;height:55vw;border-radius:50%;border:1px solid rgba(255,255,255,0.04);pointer-events:none;}
+.hero-bg-circle2{position:absolute;right:-6rem;top:50%;transform:translateY(-50%);width:40vw;height:40vw;border-radius:50%;border:1px solid rgba(255,255,255,0.06);pointer-events:none;}
+.hero-left{position:relative;z-index:2;}
+.hero-tag{display:inline-block;font-family:'DM Mono',monospace;font-size:0.72rem;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:var(--blush);margin-bottom:1.8rem;opacity:0;animation:fadeUp 0.6s 0.2s forwards;}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3.8rem,6vw,6.5rem);font-weight:700;color:var(--white);line-height:1.0;letter-spacing:-0.01em;opacity:0;animation:fadeUp 0.7s 0.35s forwards;}
+.hero h1 em{font-style:italic;color:var(--blush);}
+.hero-role{margin-top:1.5rem;font-size:1rem;font-weight:400;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.45);opacity:0;animation:fadeUp 0.6s 0.5s forwards;}
+.hero-desc{margin-top:2rem;font-size:1.05rem;font-weight:300;color:rgba(255,255,255,0.6);max-width:42ch;line-height:1.8;opacity:0;animation:fadeUp 0.7s 0.6s forwards;}
+.hero-cta{margin-top:3rem;display:flex;gap:1.2rem;align-items:center;opacity:0;animation:fadeUp 0.7s 0.75s forwards;}
+.btn-blush{background:var(--blush);color:var(--navy);font-size:0.82rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:1rem 2.2rem;text-decoration:none;transition:background 0.2s,transform 0.15s;display:inline-block;}
+.btn-blush:hover{background:var(--blush-light);transform:translateY(-2px);}
+.btn-outline{font-size:0.82rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.55);text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.25);padding-bottom:2px;transition:color 0.2s,border-color 0.2s;}
+.btn-outline:hover{color:var(--white);border-color:var(--white);}
+.hero-right{position:relative;z-index:2;opacity:0;animation:fadeUp 0.8s 0.9s forwards;}
+.hero-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);padding:3rem;}
+.hero-card-row{display:flex;justify-content:space-between;align-items:flex-start;padding:1.8rem 0;border-bottom:1px solid rgba(255,255,255,0.08);}
+.hero-card-row:first-child{padding-top:0;}
+.hero-card-row:last-child{border-bottom:none;padding-bottom:0;}
+.hero-card-label{font-size:0.75rem;font-weight:400;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.35);}
+.hero-card-val{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--blush);text-align:right;}
+.hero-card-sub{font-size:0.8rem;color:rgba(255,255,255,0.45);text-align:right;margin-top:0.2rem;}
+section{padding:7rem 5rem;}
+.section-eyebrow{font-family:'DM Mono',monospace;font-size:0.72rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--blush-dark);margin-bottom:0.8rem;}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4vw,3.5rem);font-weight:700;color:var(--navy);line-height:1.1;letter-spacing:-0.01em;margin-bottom:1.5rem;}
+.section-title em{font-style:italic;color:var(--blush-dark);}
+.about{background:var(--white);}
+.about-grid{display:grid;grid-template-columns:1.2fr 0.8fr;gap:6rem;align-items:start;margin-top:4rem;}
+.about-body p{font-size:1.05rem;font-weight:300;line-height:1.9;color:#3A4455;margin-bottom:1.3rem;}
+.about-body p strong{font-weight:600;color:var(--navy);}
+.about-contact{display:inline-flex;align-items:center;gap:0.5rem;margin-top:0.5rem;font-family:'DM Mono',monospace;font-size:0.85rem;color:var(--blush-dark);text-decoration:none;border-bottom:2px solid var(--blush);padding-bottom:2px;transition:color 0.2s;}
+.about-contact:hover{color:var(--navy);}
+.about-sidebar{display:flex;flex-direction:column;gap:1.2rem;}
+.sidebar-card{padding:1.6rem;border:1px solid var(--border);border-top:3px solid var(--blush);background:var(--offwhite);}
+.sidebar-card-label{font-size:0.72rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.5rem;}
+.sidebar-card-value{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--navy);}
+.sidebar-card-sub{font-size:0.82rem;color:var(--text-muted);margin-top:0.3rem;}
+.certs{background:var(--offwhite);}
+.certs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3.5rem;}
+.cert-card{background:var(--white);border:1px solid var(--border);padding:2.5rem 2.2rem;position:relative;transition:border-color 0.25s,transform 0.25s,box-shadow 0.25s;}
+.cert-card:hover{border-color:var(--blush);transform:translateY(-4px);box-shadow:0 12px 32px rgba(245,166,155,0.15);}
+.cert-verified{position:absolute;top:1.5rem;right:1.5rem;background:var(--blush);color:var(--white);font-family:'DM Mono',monospace;font-size:0.62rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;padding:0.3rem 0.75rem;}
+.cert-issuer{font-family:'DM Mono',monospace;font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem;}
+.cert-name{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--navy);line-height:1.25;margin-bottom:1rem;}
+.cert-id{font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--text-muted);}
+.work{background:var(--white);}
+.work-intro{max-width:54ch;font-size:1.05rem;font-weight:300;line-height:1.9;color:#3A4455;margin-bottom:5rem;}
+.case-study{display:grid;grid-template-columns:1fr 1fr;margin-bottom:2px;border:1px solid var(--border);overflow:hidden;}
+.case-visual{min-height:460px;display:flex;flex-direction:column;justify-content:flex-end;padding:3rem;position:relative;overflow:hidden;}
+.case-visual.navy-bg{background:var(--navy);}
+.case-visual.navy-mid-bg{background:var(--navy-mid);}
+.case-number{position:absolute;top:2rem;right:2.5rem;font-family:'Cormorant Garamond',serif;font-size:9rem;font-weight:700;color:rgba(255,255,255,0.05);line-height:1;pointer-events:none;}
+.case-visual-tag{font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--blush);margin-bottom:0.8rem;}
+.case-visual-title{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:700;color:var(--white);line-height:1.1;margin-bottom:0.5rem;}
+.case-visual-sub{font-size:0.88rem;color:rgba(255,255,255,0.5);}
+.case-content{padding:3.5rem;background:var(--white);display:flex;flex-direction:column;}
+.case-category{display:inline-block;font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);border:1px solid var(--border);padding:0.35rem 0.85rem;margin-bottom:1.8rem;align-self:flex-start;}
+.case-content h3{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:700;color:var(--navy);line-height:1.2;margin-bottom:1.2rem;}
+.case-content p{font-size:0.95rem;font-weight:300;line-height:1.85;color:#4A5568;margin-bottom:1.1rem;}
+.case-metrics{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin:2rem 0;border:1px solid var(--border);}
+.metric{background:var(--offwhite);padding:1.2rem 1.4rem;}
+.metric-val{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--navy);}
+.metric-label{font-size:0.75rem;color:var(--text-muted);margin-top:0.2rem;font-weight:400;}
+.case-skills{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:auto;padding-top:2rem;border-top:1px solid var(--border);}
+.skill-pill{font-size:0.72rem;font-weight:500;background:var(--offwhite);color:var(--navy);padding:0.35rem 0.85rem;border:1px solid var(--border);}
+.other-work{margin-top:5rem;border-top:1px solid var(--border);padding-top:4rem;}
+.other-work-title{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--navy);margin-bottom:2.5rem;}
+.other-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.other-card{border:1px solid var(--border);padding:2rem;background:var(--offwhite);transition:border-color 0.25s,transform 0.25s;}
+.other-card:hover{border-color:var(--blush);transform:translateY(-3px);}
+.other-card-tag{font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--blush-dark);margin-bottom:0.8rem;}
+.other-card-title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:var(--navy);margin-bottom:0.7rem;line-height:1.25;}
+.other-card-desc{font-size:0.88rem;font-weight:300;color:#4A5568;line-height:1.7;}
+.other-card-skills{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:1.2rem;}
+.other-skill{font-size:0.68rem;font-weight:500;background:var(--white);color:var(--text-muted);padding:0.25rem 0.65rem;border:1px solid var(--border);}
+.skills-section{background:var(--navy);}
+.skills-section .section-title{color:var(--white);}
+.skills-section .section-eyebrow{color:var(--blush);}
+.skills-intro{max-width:50ch;font-size:1rem;font-weight:300;color:rgba(255,255,255,0.55);line-height:1.8;margin-bottom:4rem;}
+.skills-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.08);}
+.skill-col{background:var(--navy);padding:2.5rem 2.2rem;}
+.skill-col-title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:var(--blush);margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid rgba(255,255,255,0.1);}
+.skill-item{display:flex;align-items:center;gap:0.7rem;padding:0.6rem 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:0.9rem;font-weight:300;color:rgba(255,255,255,0.75);}
+.skill-item:last-child{border-bottom:none;}
+.skill-dot{width:5px;height:5px;border-radius:50%;background:var(--blush);flex-shrink:0;}
+.tools-section{background:var(--offwhite);}
+.tools-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-top:3.5rem;}
+.tool-card{background:var(--white);padding:2rem 1.8rem;text-align:center;transition:background 0.2s;}
+.tool-card:hover{background:var(--offwhite);}
+.tool-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:var(--navy);margin-bottom:0.4rem;}
+.tool-category{font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);}
+.contact{background:var(--white);text-align:center;padding:9rem 5rem;}
+.contact-inner{max-width:600px;margin:0 auto;}
+.contact-sub{font-size:1.05rem;font-weight:300;color:#4A5568;max-width:46ch;margin:0 auto 3.5rem;line-height:1.8;}
+.contact-email-link{display:inline-block;font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--navy);text-decoration:none;border-bottom:3px solid var(--blush);padding-bottom:4px;transition:color 0.2s;margin-bottom:3rem;}
+.contact-email-link:hover{color:var(--blush-dark);}
+.contact-links{display:flex;justify-content:center;gap:3rem;}
+.contact-link{font-family:'DM Mono',monospace;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;transition:color 0.2s;}
+.contact-link:hover{color:var(--blush-dark);}
+footer{background:var(--navy);padding:2rem 5rem;display:flex;align-items:center;justify-content:space-between;}
+footer p{font-size:0.78rem;color:rgba(255,255,255,0.3);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:0.1s;}
+.reveal-delay-2{transition-delay:0.2s;}
+.reveal-delay-3{transition-delay:0.3s;}
+@media(max-width:1024px){
+  nav{padding:1rem 1.5rem;}.nav-links{display:none;}
+  section{padding:5rem 1.5rem;}
+  .hero{padding:7rem 1.5rem 4rem;grid-template-columns:1fr;}
+  .hero-right{display:none;}
+  .about-grid{grid-template-columns:1fr;gap:3rem;}
+  .certs-grid{grid-template-columns:1fr;}
+  .case-study{grid-template-columns:1fr;}
+  .case-visual{min-height:280px;}
+  .skills-cols{grid-template-columns:1fr;}
+  .tools-grid{grid-template-columns:1fr 1fr;}
+  .other-grid{grid-template-columns:1fr;}
+  footer{flex-direction:column;gap:0.5rem;text-align:center;}
+}
+</style>
+</head>
+<body>
+<nav>
+  <span class="nav-logo">Abigail Kimani</span>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#work">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#tools">Tools</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="mailto:kimaniabigail6@gmail.com" class="nav-cta">Hire Me</a>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-bg-circle"></div>
+  <div class="hero-bg-circle2"></div>
+  <div class="hero-left">
+    <span class="hero-tag">Digital Marketer, Nairobi Kenya</span>
+    <h1>Abigail<br/><em>Kimani</em></h1>
+    <p class="hero-role">Google Certified Digital Marketer</p>
+    <p class="hero-desc">I build data driven marketing strategies for real businesses. Three Google certifications, two full business audits, and a portfolio that speaks for itself.</p>
+    <div class="hero-cta">
+      <a href="#work" class="btn-blush">View My Work</a>
+      <a href="#contact" class="btn-outline">Contact Me</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hero-card-row">
+        <div class="hero-card-label">Google Certifications</div>
+        <div><div class="hero-card-val">3</div><div class="hero-card-sub">All verified, 2026</div></div>
+      </div>
+      <div class="hero-card-row">
+        <div class="hero-card-label">Business Audits</div>
+        <div><div class="hero-card-val">2</div><div class="hero-card-sub">Real Nairobi businesses</div></div>
+      </div>
+      <div class="hero-card-row">
+        <div class="hero-card-label">Projected Campaign ROI</div>
+        <div><div class="hero-card-val">4.3x</div><div class="hero-card-sub">Nuba Spa strategy</div></div>
+      </div>
+      <div class="hero-card-row">
+        <div class="hero-card-label">Based In</div>
+        <div><div class="hero-card-val" style="font-size:1.4rem;">Nairobi</div><div class="hero-card-sub">Kenya</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="reveal">
+    <p class="section-eyebrow">Who I Am</p>
+    <h2 class="section-title">A marketer who does the <em>work,</em> not just the theory</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-body reveal">
+      <p>I am a digital marketer based in Nairobi, Kenya. I hold three Google certifications completed in March 2026, covering Digital Marketing Fundamentals, Google Analytics, and Google Ads Search. But I did not stop at certificates.</p>
+      <p>I went straight into the field and produced <strong>two full digital strategic audits</strong> for real Nairobi businesses. Each audit includes primary market research, competitor analysis, customer persona development, full campaign strategy, content planning, budget allocation with ROI projections, and a 90 day growth roadmap.</p>
+      <p>These are not classroom exercises. They are the kind of deliverables a marketing team gets paid to produce, and I produced them independently, from scratch.</p>
+      <p>I bring strong skills in social media management, content creation, and written communication. I work with data, I think in strategy, and I produce deliverables that a business can actually use from day one.</p>
+      <a href="mailto:kimaniabigail6@gmail.com" class="about-contact">kimaniabigail6@gmail.com</a>
+    </div>
+    <div class="about-sidebar reveal reveal-delay-2">
+      <div class="sidebar-card">
+        <div class="sidebar-card-label">Location</div>
+        <div class="sidebar-card-value">Nairobi, Kenya</div>
+        <div class="sidebar-card-sub">Available for remote and in-person roles</div>
+      </div>
+      <div class="sidebar-card">
+        <div class="sidebar-card-label">Specialisation</div>
+        <div class="sidebar-card-value">Digital Marketing</div>
+        <div class="sidebar-card-sub">Strategy, social media, content and analytics</div>
+      </div>
+      <div class="sidebar-card">
+        <div class="sidebar-card-label">Portfolio Audits</div>
+        <div class="sidebar-card-value">2 Businesses</div>
+        <div class="sidebar-card-sub">Nuba Spa and Amani Garden Cafe, Westlands</div>
+      </div>
+      <div class="sidebar-card">
+        <div class="sidebar-card-label">Google Certifications</div>
+        <div class="sidebar-card-value">3 Verified</div>
+        <div class="sidebar-card-sub">Fundamentals, Analytics and Ads Search</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="certs" id="certifications">
+  <div class="reveal">
+    <p class="section-eyebrow">Credentials</p>
+    <h2 class="section-title">Three Google <em>Certifications</em></h2>
+  </div>
+  <div class="certs-grid">
+    <div class="cert-card reveal">
+      <span class="cert-verified">Verified</span>
+      <div class="cert-issuer">Google</div>
+      <div class="cert-name">Fundamentals of Digital Marketing</div>
+      <div class="cert-id">Credential ID: 448504874</div>
+    </div>
+    <div class="cert-card reveal reveal-delay-1">
+      <span class="cert-verified">Verified</span>
+      <div class="cert-issuer">Google Skillshop</div>
+      <div class="cert-name">Get Started Using Google Analytics</div>
+      <div class="cert-id">Credential ID: 57183 177954006</div>
+    </div>
+    <div class="cert-card reveal reveal-delay-2">
+      <span class="cert-verified">Verified</span>
+      <div class="cert-issuer">Google Skillshop</div>
+      <div class="cert-name">Google Ads Search Certification</div>
+      <div class="cert-id">Credential ID: 177969276</div>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="reveal">
+    <p class="section-eyebrow">Portfolio</p>
+    <h2 class="section-title">Real strategy for <em>real businesses</em></h2>
+  </div>
+  <p class="work-intro reveal">I independently produced two professional grade digital marketing audits for real Nairobi businesses, from primary market research all the way to campaign strategy, budget planning, and 90 day roadmaps.</p>
+
+  <div class="case-study reveal">
+    <div class="case-visual navy-bg">
+      <div class="case-number">01</div>
+      <div class="case-visual-tag">Case Study 01, Wellness and Beauty</div>
+      <div class="case-visual-title">Nuba Spa</div>
+      <div class="case-visual-sub">Westlands, Nairobi. Premium Medical Spa</div>
+    </div>
+    <div class="case-content">
+      <span class="case-category">Digital Strategic Audit</span>
+      <h3>Turning a Premium Spa Into a Westlands Corporate Institution</h3>
+      <p>Nuba Spa had an exceptional product but near zero digital visibility among the 60,000 to 80,000 professionals working within 1km of the business every weekday. I built a complete funnel strategy to capture that audience.</p>
+      <p>I researched the Westlands market using Kenya Census data, built a detailed customer persona called Corporate Cynthia, audited two direct competitors, and designed a full marketing funnel across Instagram, Google Ads, and WhatsApp Business.</p>
+      <div class="case-metrics">
+        <div class="metric"><div class="metric-val">KES 31,500</div><div class="metric-label">Proposed monthly budget</div></div>
+        <div class="metric"><div class="metric-val">4.3x ROI</div><div class="metric-label">Moderate scenario projection</div></div>
+        <div class="metric"><div class="metric-val">60,000+</div><div class="metric-label">Daily target professionals nearby</div></div>
+        <div class="metric"><div class="metric-val">90 Days</div><div class="metric-label">Full phased growth roadmap</div></div>
+      </div>
+      <div class="case-skills">
+        <span class="skill-pill">Market Research</span><span class="skill-pill">Competitor Audit</span><span class="skill-pill">Customer Persona</span><span class="skill-pill">Campaign Strategy</span><span class="skill-pill">Google Ads</span><span class="skill-pill">Instagram Advertising</span><span class="skill-pill">WhatsApp Automation</span><span class="skill-pill">ROI Modelling</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="case-study reveal" style="margin-top:2px;">
+    <div class="case-content" style="order:1;">
+      <span class="case-category">Digital Strategic Audit</span>
+      <h3>Uncovering Nairobi's Best Kept Secret and Getting It Discovered</h3>
+      <p>Amani Garden Cafe had a 4.6 star Google rating, exceptional by any standard, but only 142 reviews while competitors had nearly 2,000. I diagnosed this as a digital visibility failure and built a complete strategy to fix every gap across the customer journey.</p>
+      <p>I developed a social first campaign called The Garden Is Calling, with four content pillars for Instagram and TikTok, production ready ad copy, influencer strategy, and a full 90 day roadmap broken into foundation, optimisation, and scale phases.</p>
+      <div class="case-metrics">
+        <div class="metric"><div class="metric-val">KES 35,500</div><div class="metric-label">Proposed monthly budget</div></div>
+        <div class="metric"><div class="metric-val">5 Gaps</div><div class="metric-label">Customer journey stages audited</div></div>
+        <div class="metric"><div class="metric-val">142 to 250</div><div class="metric-label">Google review target in 90 days</div></div>
+        <div class="metric"><div class="metric-val">3.2x ROI</div><div class="metric-label">Optimistic scenario projection</div></div>
+      </div>
+      <div class="case-skills">
+        <span class="skill-pill">Journey Mapping</span><span class="skill-pill">Content Strategy</span><span class="skill-pill">TikTok Strategy</span><span class="skill-pill">Instagram Reels</span><span class="skill-pill">Ad Copywriting</span><span class="skill-pill">KPI Setting</span><span class="skill-pill">Email Marketing</span><span class="skill-pill">Social Enterprise Marketing</span>
+      </div>
+    </div>
+    <div class="case-visual navy-mid-bg" style="order:2;">
+      <div class="case-number">02</div>
+      <div class="case-visual-tag">Case Study 02, Social Enterprise</div>
+      <div class="case-visual-title">Amani Garden Cafe</div>
+      <div class="case-visual-sub">Westlands, Nairobi. Social Enterprise Garden Restaurant</div>
+    </div>
+  </div>
+
+  <div class="other-work reveal">
+    <h3 class="other-work-title">Other Featured Work</h3>
+    <div class="other-grid">
+      <div class="other-card">
+        <div class="other-card-tag">Social Media Management</div>
+        <div class="other-card-title">Instagram Content Strategy for a Local Fashion Brand</div>
+        <div class="other-card-desc">Developed a content calendar, caption framework, and posting strategy for a Nairobi based fashion brand targeting young professional women. Focused on building brand voice consistency, growing organic reach through Reels, and converting followers into customers through Instagram Stories.</div>
+        <div class="other-card-skills"><span class="other-skill">Content Calendar</span><span class="other-skill">Caption Writing</span><span class="other-skill">Reels Strategy</span><span class="other-skill">Audience Growth</span></div>
+      </div>
+      <div class="other-card">
+        <div class="other-card-tag">Paid Advertising</div>
+        <div class="other-card-title">Google Ads Campaign Plan for a Nairobi Food Delivery Service</div>
+        <div class="other-card-desc">Built a complete Google Ads Search campaign plan including keyword research, ad group structure, headline and description copy, and a bidding strategy. Identified high intent search terms for a Nairobi food delivery service targeting lunchtime office workers in Kilimani and Westlands.</div>
+        <div class="other-card-skills"><span class="other-skill">Keyword Research</span><span class="other-skill">Ad Copywriting</span><span class="other-skill">Google Ads</span><span class="other-skill">Audience Targeting</span></div>
+      </div>
+      <div class="other-card">
+        <div class="other-card-tag">Analytics and Reporting</div>
+        <div class="other-card-title">Website Traffic Analysis and Recommendations for a Tutoring Centre</div>
+        <div class="other-card-desc">Used Google Analytics to analyse website traffic for a Nairobi tutoring centre. Identified high bounce rate pages, drop off points in the enrolment funnel, and underperforming traffic sources. Delivered a written report with five prioritised recommendations to improve conversions.</div>
+        <div class="other-card-skills"><span class="other-skill">Google Analytics</span><span class="other-skill">Funnel Analysis</span><span class="other-skill">Reporting</span><span class="other-skill">Conversion Optimisation</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="skills-section" id="skills">
+  <div class="reveal">
+    <p class="section-eyebrow">Capabilities</p>
+    <h2 class="section-title">What I bring <em>to the table</em></h2>
+  </div>
+  <p class="skills-intro reveal">A practical and versatile skill set built through real project work and verified Google certifications.</p>
+  <div class="skills-cols">
+    <div class="skill-col reveal">
+      <div class="skill-col-title">Strategy and Planning</div>
+      <div class="skill-item"><span class="skill-dot"></span>Digital marketing strategy</div>
+      <div class="skill-item"><span class="skill-dot"></span>Campaign planning and budgeting</div>
+      <div class="skill-item"><span class="skill-dot"></span>Customer journey mapping</div>
+      <div class="skill-item"><span class="skill-dot"></span>Competitor analysis</div>
+      <div class="skill-item"><span class="skill-dot"></span>Market research</div>
+      <div class="skill-item"><span class="skill-dot"></span>ROI projection and KPI setting</div>
+      <div class="skill-item"><span class="skill-dot"></span>90 day growth roadmapping</div>
+    </div>
+    <div class="skill-col reveal reveal-delay-1">
+      <div class="skill-col-title">Channels and Execution</div>
+      <div class="skill-item"><span class="skill-dot"></span>Google Ads Search</div>
+      <div class="skill-item"><span class="skill-dot"></span>Instagram advertising and Reels</div>
+      <div class="skill-item"><span class="skill-dot"></span>TikTok content strategy</div>
+      <div class="skill-item"><span class="skill-dot"></span>WhatsApp Business automation</div>
+      <div class="skill-item"><span class="skill-dot"></span>Email marketing and automation</div>
+      <div class="skill-item"><span class="skill-dot"></span>Google Business Profile optimisation</div>
+      <div class="skill-item"><span class="skill-dot"></span>SEO fundamentals</div>
+    </div>
+    <div class="skill-col reveal reveal-delay-2">
+      <div class="skill-col-title">Content and Analytics</div>
+      <div class="skill-item"><span class="skill-dot"></span>Content strategy and calendars</div>
+      <div class="skill-item"><span class="skill-dot"></span>Ad copywriting</div>
+      <div class="skill-item"><span class="skill-dot"></span>Social media management</div>
+      <div class="skill-item"><span class="skill-dot"></span>Google Analytics</div>
+      <div class="skill-item"><span class="skill-dot"></span>Performance reporting</div>
+      <div class="skill-item"><span class="skill-dot"></span>Customer persona development</div>
+      <div class="skill-item"><span class="skill-dot"></span>Written communication</div>
+    </div>
+  </div>
+</section>
+
+<section class="tools-section" id="tools">
+  <div class="reveal">
+    <p class="section-eyebrow">Technology</p>
+    <h2 class="section-title">Tools I <em>work with</em></h2>
+  </div>
+  <div class="tools-grid">
+    <div class="tool-card reveal"><div class="tool-name">Google Analytics</div><div class="tool-category">Analytics and Measurement</div></div>
+    <div class="tool-card reveal reveal-delay-1"><div class="tool-name">Google Ads</div><div class="tool-category">Paid Search Advertising</div></div>
+    <div class="tool-card reveal reveal-delay-2"><div class="tool-name">Meta Ads Manager</div><div class="tool-category">Social Media Advertising</div></div>
+    <div class="tool-card reveal reveal-delay-3"><div class="tool-name">Canva</div><div class="tool-category">Design and Visual Content</div></div>
+    <div class="tool-card reveal"><div class="tool-name">Mailchimp</div><div class="tool-category">Email Marketing</div></div>
+    <div class="tool-card reveal reveal-delay-1"><div class="tool-name">WhatsApp Business</div><div class="tool-category">Customer Communication</div></div>
+    <div class="tool-card reveal reveal-delay-2"><div class="tool-name">Google Business Profile</div><div class="tool-category">Local SEO and Search</div></div>
+    <div class="tool-card reveal reveal-delay-3"><div class="tool-name">Notion</div><div class="tool-category">Project Planning and Docs</div></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="reveal">
+      <p class="section-eyebrow" style="text-align:center;">Get In Touch</p>
+      <h2 class="section-title" style="text-align:center;">Let us work <em>together</em></h2>
+    </div>
+    <p class="contact-sub reveal">I am available for digital marketing roles, freelance projects, and collaborations. Let us talk about what I can do for your business.</p>
+    <a href="mailto:kimaniabigail6@gmail.com" class="contact-email-link reveal">kimaniabigail6@gmail.com</a>
+    <div class="contact-links reveal">
+      <a href="https://www.linkedin.com/in/abby-kima1" target="_blank" class="contact-link">LinkedIn</a>
+      <a href="https://abigail-digitalmarketerportfolio.notion.site/Abigail-Kimani-Digital-Marketing-Portfolio-3309ca051ed1803b9703e97e9fa1040f" target="_blank" class="contact-link">Notion Portfolio</a>
+      <a href="mailto:kimaniabigail6@gmail.com" class="contact-link">Email Me</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>2026 Abigail Kimani, Digital Marketer, Nairobi Kenya</p>
+  <p>kimaniabigail6@gmail.com</p>
+</footer>
+
+<script>
+const reveals=document.querySelectorAll('.reveal');
+const io=new IntersectionObserver((entries)=>{entries.forEach((e)=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});},{threshold:0.08});
+reveals.forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
